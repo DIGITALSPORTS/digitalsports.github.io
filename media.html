@@ -12,6 +12,11 @@ media_items:
   - title: Game Design Library
     youtube_id: ESx-s-fL6Lc
     description: An interview with the game developers behind Black Mesa, the remake of Half-Life, on their next game Rogue Point.
+
+  - title: "Animex 2026: “How to Make a Modern Game in a 25 Year Old Game Engine”"
+    image: /images/media/animex-chon.webp
+    image_alt: "Animex 2026 talk with Nathan Ayres and Chon Kemp"
+    description: "I gave a talk with Nathan Ayres (Lead Animator) at Animex 2026, at Teesside University. We talked about some of the challenges and joys of building a modern game with modern graphics using old tech!"
 ---
 
 <section>
@@ -29,15 +34,19 @@ media_items:
 					<h2>{{ item.title }}</h2>
 				</header>
 		
-				<div class="video-embed">
-					<iframe
-						src="https://www.youtube.com/embed/{{ item.youtube_id }}"
-						title="{{ item.title }}"
-						frameborder="0"
-						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-						allowfullscreen>
-					</iframe>
-				</div>
+				{% if item.youtube_id %}
+					<div class="video-embed">
+						<iframe
+							src="https://www.youtube.com/embed/{{ item.youtube_id }}"
+							title="{{ item.title }}"
+							frameborder="0"
+							allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+							allowfullscreen>
+						</iframe>
+					</div>
+				{% elsif item.image %}
+					<span class="image fit"><img src="{{ item.image | relative_url }}" alt="{{ item.image_alt | default: item.title }}" /></span>
+				{% endif %}
 		
 				{% if item.description %}
 					<p>{{ item.description }}</p>
